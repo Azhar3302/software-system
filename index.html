@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWE1 · Software Modeling &amp; UML Visualizer | Azharul Islam (IT24031)</title>
+  <meta name="description" content="Interactive Software Modeling & UML Learning Platform covering all 48 slides: Use Case, Package, Class, Sequence, State, and Activity Diagrams. Built by Azharul Islam (IT24031), Dept. of ICT, MBSTU." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Drifting Grid & Ocean/Amber Particles -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="particle-field" id="particleField" aria-hidden="true"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+    <!-- Collapsible Left Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Course Navigation">
+      <div class="sidebar-brand" id="brandHomeBtn" role="button" tabindex="0">
+        <div class="brand-mark">SWE1</div>
+        <div class="brand-text">
+          <strong>UML Visualizer</strong>
+          <span>SOFTWARE MODELING</span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <button class="side-link active" data-route="home" type="button">
+          <span class="side-ico">⌂</span>
+          <span class="side-label">Home / Overview</span>
+        </button>
+
+        <div class="side-section-label">LEARNING PATH</div>
+        <nav class="side-nav" id="sideLearningPath" aria-label="UML Modules">
+          <button class="side-link" data-route="usecase" type="button">
+            <span class="side-ico">◎</span>
+            <span class="side-label">Use Case Diagrams</span>
+            <span class="side-badge" id="badge-usecase">01</span>
+          </button>
+          <button class="side-link" data-route="package" type="button">
+            <span class="side-ico">▤</span>
+            <span class="side-label">Package Diagrams</span>
+            <span class="side-badge" id="badge-package">02</span>
+          </button>
+          <button class="side-link" data-route="class" type="button">
+            <span class="side-ico">⊞</span>
+            <span class="side-label">Class Diagrams</span>
+            <span class="side-badge" id="badge-class">03</span>
+          </button>
+          <button class="side-link" data-route="sequence" type="button">
+            <span class="side-ico">→</span>
+            <span class="side-label">Sequence Diagrams</span>
+            <span class="side-badge" id="badge-sequence">04</span>
+          </button>
+          <button class="side-link" data-route="state" type="button">
+            <span class="side-ico">◉</span>
+            <span class="side-label">State Diagrams</span>
+            <span class="side-badge" id="badge-state">05</span>
+          </button>
+          <button class="side-link" data-route="activity" type="button">
+            <span class="side-ico">⑂</span>
+            <span class="side-label">Activity Diagrams</span>
+            <span class="side-badge" id="badge-activity">06</span>
+          </button>
+        </nav>
+
+        <div class="side-section-label">TOOLS &amp; RESOURCES</div>
+        <nav class="side-nav" aria-label="Tools and Reference">
+          <button class="side-link" data-route="playground" type="button">
+            <span class="side-ico">⌘</span>
+            <span class="side-label">UML Playground</span>
+          </button>
+          <button class="side-link" data-route="glossary" type="button">
+            <span class="side-ico">Aa</span>
+            <span class="side-label">UML Glossary</span>
+            <span class="side-badge">28</span>
+          </button>
+          <button class="side-link" data-route="about" type="button">
+            <span class="side-ico">ℹ</span>
+            <span class="side-label">About &amp; 48-Slide Map</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Progress Card & Author Identity -->
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>Your progress</span>
+            <strong id="sidebarProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+          </div>
+          <small id="sidebarProgressText">0 of 6 modules completed</small>
+        </div>
+        <div class="sidebar-credit">
+          <strong>Azharul Islam</strong>
+          <span>IT24031 · Dept. of ICT · MBSTU</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Flexible Main Workspace Column -->
+    <div class="workspace-col">
+      <!-- Clean Breathable Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" type="button" title="Toggle Sidebar" aria-label="Toggle navigation sidebar">☰</button>
+          <div class="breadcrumb" id="breadcrumb">
+            <button class="crumb-home" data-route="home" type="button">⌂ Home</button>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-current" id="crumbCurrent">Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-wrap" id="searchWrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              class="global-search"
+              placeholder="Search topics, slides, terms..."
+              autocomplete="off"
+              aria-label="Search UML topics and glossary terms"
+            />
+            <kbd class="search-kbd">/</kbd>
+            <div class="search-dropdown hidden" id="searchDropdown" role="listbox"></div>
+          </div>
+          <button class="theme-toggle" id="themeToggleBtn" type="button" title="Toggle Ocean Dark / Sandy Light Theme" aria-label="Toggle Dark or Light Theme">
+            <span id="themeIcon">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Spacious Main Content Mount -->
+      <main class="main-shell" id="mainMount"></main>
+
+      <!-- Clean Footer -->
+      <footer class="site-footer">
+        <p class="footer-author"><strong>Azharul Islam</strong> · IT24031 · Dept. of ICT · MBSTU</p>
+        <p class="footer-sub">SWE1 · Interactive Software Modeling &amp; UML Learning Platform (All 48 Slides Covered)</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Scripts loaded classically so site runs seamlessly over both file:// and https:// -->
+  <script src="js/svg-diagrams.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
